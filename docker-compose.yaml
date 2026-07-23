@@ -1,0 +1,14 @@
+version: '3.8'
+services:
+  airflow:
+    image: apache/airflow:2.10.0-python3.11
+    environment:
+      - AIRFLOW_CORE_EXECUTOR=SequentialExecutor
+      - AIRFLOW_DATABASE_SQL_ALCHEMY_CONN=sqlite:////opt/airflow/airflow.db
+      - AIRFLOW_CORE_LOAD_EXAMPLES=False
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./airflow_hanson_day3:/opt/airflow/airflow_hanson_day3
+    ports:
+      - "8080:8080"
+    command: bash -c "airflow db init && airflow users create --username admin --password admin --firstname Admin --lastname User --role Admin --email admin@example.com && airflow standalone"
